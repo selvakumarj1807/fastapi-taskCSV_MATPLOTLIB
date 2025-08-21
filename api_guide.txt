@@ -1,3 +1,7 @@
+Run Bash - uvicorn main:app --reload
+
+or run - poetry run uvicorn fastapi_csv_app.main:app --reload
+
 
 API Guide - FastAPI Data Upload & Visualization
 ===============================================
