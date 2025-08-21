@@ -1,0 +1,54 @@
+
+API Guide - FastAPI Data Upload & Visualization
+===============================================
+
+Base URL: http://127.0.0.1:8000
+
+Available Endpoints:
+--------------------
+
+1. Upload CSV File
+   ----------------
+   Endpoint: /upload
+   Method: POST
+   Description: Upload a CSV file for processing and analysis.
+   Example using curl:
+       curl -X POST "http://127.0.0.1:8000/upload"        -H "Content-Type: multipart/form-data"        -F "file=@your_file.csv"
+
+
+2. Line Chart Visualization
+   --------------------------
+   Endpoint: /visualizations/line
+   Method: GET
+   Query Params:
+       - numeric_col (string): The numeric column name from the uploaded CSV to plot.
+   Example:
+       http://127.0.0.1:8000/visualizations/line?numeric_col=profit
+
+
+3. Histogram Visualization
+   --------------------------
+   Endpoint: /visualizations/histogram
+   Method: GET
+   Query Params:
+       - numeric_col (string): The numeric column name from the uploaded CSV to plot as histogram.
+   Example:
+       http://127.0.0.1:8000/visualizations/histogram?numeric_col=profit
+
+
+Steps to Use the API:
+----------------------
+1. Run your FastAPI app with:
+       uvicorn main:app --reload
+
+2. First upload a CSV file using the `/upload` endpoint.
+
+3. After a successful upload, call visualization endpoints (`/visualizations/line` or `/visualizations/histogram`) with the desired numeric column.
+
+4. The response will be an image of the visualization.
+
+Notes:
+------
+- Make sure to upload the CSV before trying visualizations.
+- Column names are case-sensitive.
+- If an invalid column is provided, you will get an error response.
